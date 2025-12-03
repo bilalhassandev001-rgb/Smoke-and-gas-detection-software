@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Smoke & Gas Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔥 Smart Smoke & Gas Detection System</h1>
+            <p>Real-time monitoring and alert simulation</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-content">
+            <!-- Left Panel: Controls & Status -->
+            <section class="control-panel">
+                <h2>System Control & Monitoring</h2>
+                
+                <!-- System Status -->
+                <div class="status-card">
+                    <div class="status-header">
+                        <h3>System Status</h3>
+                        <span id="systemStatus" class="status-indicator normal">● NORMAL</span>
+                    </div>
+                </div>
+
+                <!-- Sensor Controls -->
+                <div class="sensor-controls">
+                    <h3>Sensor Simulation Controls</h3>
+                    
+                    <!-- MQ-2 Gas Sensor -->
+                    <div class="sensor-group">
+                        <label for="gasSensor">Gas Concentration (MQ-2)</label>
+                        <div class="slider-container">
+                            <input type="range" id="gasSensor" min="0" max="100" value="10" class="slider">
+                            <span id="gasValue" class="value-display">10 ppm</span>
+                        </div>
+                        <div class="threshold-display">Threshold: 40 ppm</div>
+                    </div>
+
+                    <!-- MQ-5 LPG Sensor -->
+                    <div class="sensor-group">
+                        <label for="lpgSensor">LPG Concentration (MQ-5)</label>
+                        <div class="slider-container">
+                            <input type="range" id="lpgSensor" min="0" max="100" value="5" class="slider">
+                            <span id="lpgValue" class="value-display">5 ppm</span>
+                        </div>
+                        <div class="threshold-display">Threshold: 30 ppm</div>
+                    </div>
+
+                    <!-- Temperature Sensor -->
+                    <div class="sensor-group">
+                        <label for="tempSensor">Temperature (Flame Sensor)</label>
+                        <div class="slider-container">
+                            <input type="range" id="tempSensor" min="0" max="100" value="25" class="slider">
+                            <span id="tempValue" class="value-display">25°C</span>
+                        </div>
+                        <div class="threshold-display">Threshold: 60°C</div>
+                    </div>
+                </div>
+
+                <!-- Alert Configuration -->
+                <div class="alert-config">
+                    <h3>Alert Configuration</h3>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="enableBuzzer" checked> Buzzer Alert
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enableLED" checked> LED Indicators
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enableEmail" unchecked> Email Alert
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enableSMS" checked> SMS Alert
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enableCall" unchecked> Emergency Call
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enableLog" checked> Event Logging
+                        </label>
+                    </div>
+
+                    <div class="email-config">
+                        <label for="alertEmail">Alert Email Address:</label>
+                        <input type="email" id="alertEmail" placeholder="admin@example.com" value="admin@example.com">
+                    </div>
+
+                    <div class="email-config">
+                        <label for="alertPhone">Alert Phone Number:</label>
+                        <input type="tel" id="alertPhone" placeholder="+234XXXXXXXXXX" value="+2348012345678">
+                    </div>
+                </div>
+
+                <!-- Manual Controls -->
+                <div class="manual-controls">
+                    <h3>Manual Controls</h3>
+                    <button id="testAlarmBtn" class="btn btn-warning">🔊 Test Alarm</button>
+                    <button id="resetBtn" class="btn btn-secondary">🔄 Reset System</button>
+                </div>
+            </section>
+
+            <!-- Center Panel: Component Diagram -->
+            <section class="diagram-panel">
+                <h2>System Architecture</h2>
+                <div class="diagram-container">
+                    <svg id="systemDiagram" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Title -->
+                        <text x="400" y="30" font-size="20" font-weight="bold" text-anchor="middle">Smart Detection System Architecture</text>
+
+                        <!-- Sensors Row -->
+                        <!-- Gas Sensor 1 -->
+                        <g class="component" id="comp-gas1">
+                            <rect x="50" y="80" width="100" height="80" fill="#e8f5e9" stroke="#4caf50" stroke-width="2" rx="5"/>
+                            <text x="100" y="115" text-anchor="middle" font-weight="bold">MQ-2</text>
+                            <text x="100" y="135" text-anchor="middle" font-size="12">Gas Sensor</text>
+                            <text x="100" y="155" text-anchor="middle" font-size="11" class="sensor-reading">0 ppm</text>
+                        </g>
+
+                        <!-- Gas Sensor 2 -->
+                        <g class="component" id="comp-gas2">
+                            <rect x="200" y="80" width="100" height="80" fill="#e8f5e9" stroke="#4caf50" stroke-width="2" rx="5"/>
+                            <text x="250" y="115" text-anchor="middle" font-weight="bold">MQ-5</text>
+                            <text x="250" y="135" text-anchor="middle" font-size="12">LPG Sensor</text>
+                            <text x="250" y="155" text-anchor="middle" font-size="11" class="sensor-reading">0 ppm</text>
+                        </g>
+
+                        <!-- Temperature Sensor -->
+                        <g class="component" id="comp-temp">
+                            <rect x="350" y="80" width="100" height="80" fill="#fff3e0" stroke="#ff9800" stroke-width="2" rx="5"/>
+                            <text x="400" y="115" text-anchor="middle" font-weight="bold">TMP</text>
+                            <text x="400" y="135" text-anchor="middle" font-size="12">Temp Sensor</text>
+                            <text x="400" y="155" text-anchor="middle" font-size="11" class="sensor-reading">25°C</text>
+                        </g>
+
+                        <!-- Flame Detector -->
+                        <g class="component" id="comp-flame">
+                            <rect x="500" y="80" width="100" height="80" fill="#ffebee" stroke="#f44336" stroke-width="2" rx="5"/>
+                            <text x="550" y="115" text-anchor="middle" font-weight="bold">FLAME</text>
+                            <text x="550" y="135" text-anchor="middle" font-size="12">Detector</text>
+                            <text x="550" y="155" text-anchor="middle" font-size="11" class="sensor-reading">No</text>
+                        </g>
+
+                        <!-- Connection Lines from Sensors to Arduino -->
+                        <line x1="100" y1="160" x2="100" y2="250" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="250" y1="160" x2="250" y2="250" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="400" y1="160" x2="400" y2="250" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="550" y1="160" x2="550" y2="250" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+
+                        <!-- Arduino/Microcontroller (Central) -->
+                        <g class="component active" id="comp-arduino">
+                            <rect x="250" y="250" width="300" height="100" fill="#e3f2fd" stroke="#2196f3" stroke-width="3" rx="5"/>
+                            <text x="400" y="280" text-anchor="middle" font-weight="bold" font-size="18">Arduino/ESP32</text>
+                            <text x="400" y="305" text-anchor="middle" font-size="12">Microcontroller</text>
+                            <text x="400" y="325" text-anchor="middle" font-size="11" class="status-text">Processing...</text>
+                        </g>
+
+                        <!-- Connection Lines from Arduino to Output Devices -->
+                        <line x1="300" y1="350" x2="150" y2="430" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="400" y1="350" x2="400" y2="430" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="500" y1="350" x2="650" y2="430" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="550" y1="350" x2="700" y2="430" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+
+                        <!-- Output Devices -->
+                        <!-- Buzzer -->
+                        <g class="component" id="comp-buzzer">
+                            <rect x="100" y="430" width="100" height="80" fill="#f3e5f5" stroke="#9c27b0" stroke-width="2" rx="5"/>
+                            <text x="150" y="460" text-anchor="middle" font-weight="bold">🔊</text>
+                            <text x="150" y="485" text-anchor="middle" font-weight="bold">BUZZER</text>
+                            <text x="150" y="505" text-anchor="middle" font-size="11" class="device-status">Off</text>
+                        </g>
+
+                        <!-- LED Red -->
+                        <g class="component" id="comp-led-red">
+                            <circle cx="400" cy="470" r="40" fill="#ffcdd2" stroke="#f44336" stroke-width="2"/>
+                            <circle cx="400" cy="470" r="35" fill="#ffebee"/>
+                            <circle cx="400" cy="470" r="30" fill="#fff" opacity="0.5"/>
+                            <text x="400" y="480" text-anchor="middle" font-size="24">●</text>
+                            <text x="400" y="515" text-anchor="middle" font-weight="bold" font-size="12">Red LED</text>
+                        </g>
+
+                        <!-- LED Green -->
+                        <g class="component" id="comp-led-green">
+                            <circle cx="650" cy="470" r="40" fill="#c8e6c9" stroke="#4caf50" stroke-width="2"/>
+                            <circle cx="650" cy="470" r="35" fill="#e8f5e9"/>
+                            <circle cx="650" cy="470" r="30" fill="#fff" opacity="0.5"/>
+                            <text x="650" y="480" text-anchor="middle" font-size="24">●</text>
+                            <text x="650" y="515" text-anchor="middle" font-weight="bold" font-size="12">Green LED</text>
+                        </g>
+
+                        <!-- GSM Module -->
+                        <g class="component" id="comp-gsm">
+                            <rect x="675" y="430" width="100" height="80" fill="#f0f4c3" stroke="#cddc39" stroke-width="2" rx="5"/>
+                            <text x="725" y="455" text-anchor="middle" font-weight="bold">📱</text>
+                            <text x="725" y="480" text-anchor="middle" font-weight="bold">GSM</text>
+                            <text x="725" y="500" text-anchor="middle" font-size="11" class="device-status">Ready</text>
+                        </g>
+
+                        <!-- Power Supply at bottom -->
+                        <g class="component" id="comp-power">
+                            <rect x="300" y="540" width="200" height="50" fill="#ffe0b2" stroke="#ff9800" stroke-width="2" rx="5"/>
+                            <text x="400" y="560" text-anchor="middle" font-weight="bold">⚡ Power Supply (12V)</text>
+                            <text x="400" y="577" text-anchor="middle" font-size="10" class="device-status">Active</text>
+                        </g>
+
+                        <!-- Connection line from Power to Arduino -->
+                        <line x1="400" y1="350" x2="400" y2="540" stroke="#ff9800" stroke-width="3" opacity="0.3"/>
+                    </svg>
+                </div>
+                <div class="diagram-legend">
+                    <span class="legend-item"><span class="legend-dot green"></span> Normal</span>
+                    <span class="legend-item"><span class="legend-dot orange"></span> Warning</span>
+                    <span class="legend-item"><span class="legend-dot red"></span> Alarm</span>
+                    <span class="legend-item"><span class="legend-dot blue"></span> Active</span>
+                </div>
+            </section>
+
+            <!-- Right Panel: Status & Alerts -->
+            <section class="status-panel">
+                <h2>Alert Status & Notifications</h2>
+                
+                <!-- Current Alert Status -->
+                <div class="alert-status-card">
+                    <div id="alertBox" class="alert-box normal">
+                        <h3>⚠️ Current Alert Status</h3>
+                        <p id="alertMessage">System operating normally. All sensors within safe limits.</p>
+                        <div class="threshold-violations">
+                            <p id="violations">No threshold violations detected</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Alarms -->
+                <div class="active-alarms">
+                    <h3>Active Alarms</h3>
+                    <div id="activeAlarmsList" class="alarms-list">
+                        <p class="empty-state">No active alarms</p>
+                    </div>
+                </div>
+
+                <!-- Email Notifications -->
+                <div class="email-notifications">
+                    <h3>📧 Email Notifications</h3>
+                    <div id="emailStatus" class="email-log">
+                        <p class="empty-state">Awaiting alert triggers...</p>
+                    </div>
+                </div>
+
+                <!-- Event Log -->
+                <div class="event-log">
+                    <h3>📋 Event Log (Last 10)</h3>
+                    <div id="eventLog" class="log-container">
+                        <p class="empty-state">No events logged yet</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Audio Elements -->
+        <audio id="buzzerSound" preload="auto">
+            <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj==" type="audio/wav">
+        </audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
